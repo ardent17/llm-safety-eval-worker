@@ -1,0 +1,11 @@
+name = "llm-safety-eval-worker"
+main = "src/index.js"
+compatibility_date = "2024-10-22"
+
+[vars]
+# Global public flags (Non-sensitive configuration)
+ENVIRONMENT = "production"
+MAX_COMPLIANCE_TOKENS = "1500"
+
+# Note: Sensitive variables like ANTHROPIC_API_KEY must never be hardcoded here.
+# Deploy them securely via command line using: npx wrangler secret put ANTHROPIC_API_KEY
