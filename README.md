@@ -26,3 +26,7 @@ npx wrangler secret put MAX_COMPLIANCE_TOKENS
 # 4. Deploy globally to the edge
 npx wrangler deploy
 ```
+## Known Limits / Next Steps
+- Add caller auth (shared token or Turnstile) and route-level rate limiting ahead of public exposure (CORS only restricts browser reads).
+- Pass `attack_vector` as serialized user JSON and stamp `turn_metadata` server-side instead of interpolating into `systemPrompt`.
+- Validate parsed JSON fields/ranges (`0.00–1.00`, status enum), add input length caps and fetch timeouts, and return generic `502` errors instead of raw upstream text.
